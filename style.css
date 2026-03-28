@@ -1,0 +1,176 @@
+:root {
+  /* Theme 1 (Default) Values */
+  --main-bg: hsl(222, 26%, 31%);
+  --keypad-bg: hsl(223, 31%, 20%);
+  --screen-bg: hsl(224, 36%, 15%);
+
+  --key-default-bg: hsl(0, 0%, 90%);
+  --key-default-shadow: hsl(28, 16%, 65%);
+  --key-default-text: hsl(221, 14%, 31%);
+
+  --key-accent-bg: hsl(225, 21%, 49%);
+  --key-accent-shadow: hsl(224, 28%, 35%);
+
+  --key-equal-bg: hsl(6, 63%, 50%);
+  --key-equal-shadow: hsl(6, 70%, 34%);
+
+  --text-display: hsl(0, 100%, 100%);
+  --text-header: hsl(0, 100%, 100%);
+}
+
+[data-theme="2"] {
+  /* Theme 2 (Dark/Purple) Values */
+  --main-bg: hsl(268, 75%, 9%);
+  --keypad-bg: hsl(268, 71%, 12%);
+  --screen-bg: hsl(268, 71%, 12%);
+
+  --key-default-bg: hsl(268, 47%, 21%);
+  --key-default-shadow: hsl(290, 70%, 36%);
+  --key-default-text: hsl(52, 100%, 62%);
+
+  --key-accent-bg: hsl(281, 89%, 26%);
+  --key-accent-shadow: hsl(285, 91%, 52%);
+
+  --key-equal-bg: hsl(176, 100%, 44%);
+  --key-equal-shadow: hsl(177, 92%, 70%);
+
+  --text-display: hsl(52, 100%, 62%);
+  --text-header: hsl(52, 100%, 62%);
+}
+
+[data-theme="3"] {
+  /* Theme 3 (Light) Values */
+  --main-bg: hsl(0, 0%, 93%);
+  --keypad-bg: hsl(0, 5%, 81%);
+  --screen-bg: hsl(0, 0%, 90%);
+
+  --key-default-bg: hsl(45, 7%, 89%);
+  --key-default-shadow: hsl(35, 11%, 61%);
+  --key-default-text: hsl(60, 10%, 19%);
+
+  --key-accent-bg: hsl(185, 42%, 37%);
+  --key-accent-shadow: hsl(185, 58%, 25%);
+
+  --key-equal-bg: hsl(25, 98%, 40%);
+  --key-equal-shadow: hsl(25, 99%, 27%);
+
+  --text-display: hsl(60, 10%, 19%);
+  --text-header: hsl(60, 10%, 19%);
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  padding: 0;
+  font-family:
+    league spartan,
+    sans-serif;
+}
+main {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: var(--main-bg);
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--text-header);
+}
+.display {
+  padding: 60px 30px;
+  width: 100%;
+  max-height: 160px;
+  background: var(--screen-bg);
+  margin-block: 30px;
+  border-radius: 20px;
+  color: var(--text-display);
+  font-size: 1.6rem;
+  font-weight: 500;
+  text-align: right;
+}
+.keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: auto;
+  gap: 1.4rem;
+  background: var(--keypad-bg);
+  padding: 30px 35px;
+  border-radius: 20px;
+}
+
+.keys button {
+  padding: 7px 13px;
+  font-size: 1.8rem;
+  background: var(--key-default-bg);
+  color: var(--key-default-text);
+  font-weight: 800;
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 4px 0 var(--key-default-shadow);
+}
+.keys .reset {
+  grid-column: 3/5;
+  background: var(--key-accent-bg);
+  color: white;
+  font-weight: 600;
+  box-shadow: 0 4px 0 var(--key-accent-shadow);
+}
+.keys .equalto {
+  grid-column: 1/3;
+  background: var(--key-equal-bg);
+  color: white;
+  box-shadow: 0 4px 0 var(--key-equal-shadow);
+}
+.keys .del {
+  background: var(--key-accent-bg);
+  color: white;
+  font-weight: 600;
+  box-shadow: 0 4px 0 var(--key-accent-shadow);
+}
+
+#one,
+#two,
+#three {
+  text-decoration: none;
+  background: var(--key-equal-bg);
+  padding: 8px 20px;
+  border-radius: 20px;
+  margin-inline: 10px;
+  color: white;
+}
+.attribution {
+  margin-block: 20px;
+}
+.attribution a {
+  color: var(--key-equal-bg);
+}
+.attribution span {
+  color: var(--key-accent-bg);
+}
+@media (max-width: 600px) {
+  .calc {
+    max-width: 400px;
+    margin: 10px;
+  }
+  .display {
+    padding: 40px 20px;
+    max-width: 350px;
+  }
+  .keys {
+    padding: 20px;
+  }
+  .keys button {
+    font-size: 1.1rem;
+  }
+  #one,
+  #two,
+  #three {
+    padding: 5px 12px;
+  }
+}
